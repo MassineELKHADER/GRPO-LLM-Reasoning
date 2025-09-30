@@ -1,0 +1,3 @@
+model:
+  name: HuggingFaceTB/SmolLM-135M-Instruct
+  torch_dtype: bfloat16

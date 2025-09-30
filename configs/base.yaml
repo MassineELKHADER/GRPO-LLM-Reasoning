@@ -1,0 +1,79 @@
+seed: 100
+device: cuda
+
+model:
+  name: HuggingFaceTB/SmolLM-135M-Instruct
+  torch_dtype: bfloat16
+
+env:
+  name: leg_counting
+  dataset_size: 100
+
+data:
+  sft_frac: 0.6
+  rl_frac: 0.4
+  train_frac: 0.8
+  val_frac: 0.1
+  test_frac: 0.1
+  split_dir: splits
+
+gen:
+  max_new_tokens: 64
+  temperature: 1.0
+  top_p: 0.95
+
+train:
+  batch_size: 8
+  n_rollouts: 4
+  buffer_size: 128
+  num_epochs: 5
+  total_steps: 1000
+  lr: 1.0e-5
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_steps: 100
+  clip_epsilon: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+
+reward:
+  format_weight: 0.15
+  correctness_weight: 0.85
+
+
+sft:
+  train_size: 5000
+  val_size: 500
+  max_length: 512
+  batch_size: 16
+  grad_accum: 2
+  num_epochs: 5
+  lr: 2.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  fp16: true 
+  bf16: false
+  log_to_wandb: false
+
+lora:
+  r: 8
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, up_proj, down_proj, gate_proj]
+  bias: "none"
+
+prompts:
+  system: "You are a helpful assistant. Think in <think>...</think> and put ONLY the final number in <answer>...</answer>."
+
+
+logging:
+  output_root: runs
+  log_interval: 10
+  save_interval: 100
+
+  wandb: true
+  wandb_project: "grpo-reasoning"
+  wandb_entity: null        # or your team/org, else omit
+  wandb_run_name: "smolLM"
+  wandb_mode: "online"      # "offline" if no internet
+

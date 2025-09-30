@@ -1,0 +1,37 @@
+# project-level
+.notebooks/
+notebooks/
+outputs/
+splits/
+wandb/
+.env
+
+# files you asked to ignore
+collect.py
+config.py
+debug_utils.py
+grpo.py
+log_utils.py
+main.py
+smolLM.py
+train.py
+utils copy.py
+utils.py
+
+# python cache & misc
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.log
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# model/artifacts
+*.pt
+*.pth
+*.ckpt
+checkpoints/
