@@ -1,0 +1,11 @@
+reasoning-gym
+torch
+transformers
+accelerate
+tokenizers
+datasets
+numpy
+pandas
+tqdm
+wandb
+python-dotenv
